@@ -143,7 +143,11 @@ add("s_his","abbr",()=>{const s=pick(ABBR);return mk(`医療情報で使う略�
 // ================= 医学・医療：統計・研究 =================
 function t22(){const a=ri(30,95),c=ri(3,30),b=ri(5,40),d=ri(80,400);return {a,b,c,d};}
 const tbl22=(x,lab)=>tbl(["",lab?lab[0]:"病気あり",lab?lab[1]:"病気なし"],[[lab?lab[2]:"検査陽性",x.a,x.b],[lab?lab[3]:"検査陰性",x.c,x.d]]);
-add("m_stat","sens",()=>{const x=t22(),kind=pick(["感度","特異度","陽性的中率","陰性的中率"]);
+add("m_stat","sens",()=>{
+  // 4つの指標と正診率などが互いに3ポイント以上離れる表になるまで作り直す（選択肢が紛らわしくならないように）
+  let x;const vals=y=>[y.a/(y.a+y.c),y.d/(y.b+y.d),y.a/(y.a+y.b),y.d/(y.c+y.d),(y.a+y.d)/(y.a+y.b+y.c+y.d),y.c/(y.a+y.c)];
+  do{x=t22();}while(vals(x).some((v,i,A)=>A.some((w,j)=>j!==i&&Math.abs(v-w)<0.03)));
+  const kind=pick(["感度","特異度","陽性的中率","陰性的中率"]);
   const v={"感度":x.a/(x.a+x.c),"特異度":x.d/(x.b+x.d),"陽性的中率":x.a/(x.a+x.b),"陰性的中率":x.d/(x.c+x.d)};
   const f={"感度":`a/(a+c)＝${x.a}/${x.a+x.c}`,"特異度":`d/(b+d)＝${x.d}/${x.b+x.d}`,"陽性的中率":`a/(a+b)＝${x.a}/${x.a+x.b}`,"陰性的中率":`d/(c+d)＝${x.d}/${x.c+x.d}`};
   return mk(`ある検査の結果は次の表のとおりであった。この検査の${kind}はどれか。${tbl22(x)}`,pct(v[kind]),Object.keys(v).filter(k=>k!==kind).map(k=>pct(v[k])).concat([pct((x.a+x.d)/(x.a+x.b+x.c+x.d)),pct(x.c/(x.a+x.c))]),`表を a=${x.a}・b=${x.b}・c=${x.c}・d=${x.d} とする。${kind}＝${f[kind]}≒${pct(v[kind])}。<br>感度＝病気の人のうち陽性、特異度＝病気でない人のうち陰性、陽性的中率＝陽性の人のうち病気。`);});

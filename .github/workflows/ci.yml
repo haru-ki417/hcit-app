@@ -12,10 +12,10 @@ jobs:
     name: 問題データとドリルのテスト
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
       - name: 問題の形・ドリルの検算・全ドリルを 3000 回ずつ生成
         run: node tests/check.mjs 3000
 
@@ -23,8 +23,8 @@ jobs:
     name: スマホ幅のブラウザーで動かす
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Playwright を入れる
