@@ -1,8 +1,9 @@
 // オフラインで使うためのサービスワーカー
 // まず保存してある版を表示し、つながっていれば裏で最新版を取りに行く（次に開いたときに新しい版になる）
 // 問題を更新したら CACHE の番号を上げる（v1 → v2）
-const CACHE = "hcit-v2";
+const CACHE = "hcit-v3";
 const FILES = [
+  "./css/theme.css", "./img/ecg.svg",
   "./", "./index.html", "./manifest.webmanifest", "./css/style.css", "./fonts/barlow-condensed-600.woff2", "./fonts/barlow-condensed-700.woff2",
   "./js/topics.js", "./js/drills.js", "./js/q_it1.js", "./js/q_it2.js", "./js/q_sys1.js", "./js/q_sys2.js", "./js/q_med1.js", "./js/q_med2.js",
   "./js/q_it3.js", "./js/q_sys3.js", "./js/q_sys4.js", "./js/q_med3.js", "./js/app.js",

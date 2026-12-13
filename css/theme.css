@@ -1,0 +1,58 @@
+/* 医療情報技師 スマホ演習 ― デザイン（style.css の上に重ねる）
+   テーマ：「生体モニターと心電図の方眼紙」
+   ・背景は心電図記録紙の 1mm／5mm の方眼
+   ・ホームの上の帯は、黒いベッドサイドモニター（試験までの日数を心拍数のように表示）
+   ・3科目の欄は、カルテのインデックスのように科目の色の見出しをつける */
+:root{--ecg:rgba(214,72,96,.07);--ecg2:rgba(214,72,96,.13);--mon:#07131f;--mon2:#0d1f30;--trace:#39e6a0;--trace2:#4fd3ff}
+@media (prefers-color-scheme:dark){:root{--ecg:rgba(57,230,160,.035);--ecg2:rgba(57,230,160,.07);--mon:#050c14;--mon2:#0b1826}}
+
+body{background-color:var(--paper);
+  background-image:linear-gradient(var(--ecg2) 1px,transparent 1px),linear-gradient(90deg,var(--ecg2) 1px,transparent 1px),
+    linear-gradient(var(--ecg) 1px,transparent 1px),linear-gradient(90deg,var(--ecg) 1px,transparent 1px);
+  background-size:40px 40px,40px 40px,8px 8px,8px 8px;background-attachment:fixed}
+
+/* ---- 上の帯 ---- */
+.appbar{padding:6px 0 12px}
+.brand{width:32px;height:32px;border-radius:10px;background:linear-gradient(140deg,#2a6fc0,var(--spruce));box-shadow:0 4px 10px -4px rgba(31,90,160,.7)}
+.appbar h1{font-size:15.5px;letter-spacing:.04em}
+.appbar h1::after{content:"MEDICAL INFORMATICS";display:block;font:600 9.5px/1.2 var(--num);letter-spacing:.24em;color:var(--sub)}
+
+/* ---- ホームの上：ベッドサイドモニター ---- */
+.hero{position:relative;text-align:left;padding:14px 14px 12px;margin-bottom:16px;border-radius:24px;overflow:hidden;
+  --ink:#e4f3ee;--sub:#8fa9b4;--line:#1e3446;--line2:#16293a;--surface:var(--mon2);--spruce:var(--trace);--ok:#39e6a0;--ng:#ff7b93;--amber:#ffc24d;--c-it:#4fd3ff;--c-sys:#39e6a0;--c-med:#ff8fc1;
+  color:var(--ink);background:url(../img/ecg.svg) right 0 top 66px/56% 58px no-repeat,radial-gradient(90% 60% at 100% 0%,rgba(57,230,160,.10),transparent 70%),var(--mon);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 18px 30px -22px rgba(7,19,31,.9)}
+.hero::before{content:"";position:absolute;right:14px;top:54px;width:8px;height:8px;border-radius:50%;background:var(--trace);box-shadow:0 0 0 4px rgba(57,230,160,.18),0 0 14px var(--trace);animation:blip 1.2s ease-in-out infinite}
+@keyframes blip{0%,100%{opacity:1}50%{opacity:.35}}
+.hero-top{font-family:var(--num);letter-spacing:.04em;color:var(--sub)}
+.hero-top .date{color:var(--trace2)}
+.days{margin-top:24px;color:var(--sub);font-size:14px}
+.days b{font-size:54px;color:var(--trace);text-shadow:0 0 18px rgba(57,230,160,.55);letter-spacing:-.01em}
+.smeters{background:color-mix(in srgb,var(--mon2) 92%,transparent);border:1px solid var(--line);margin-top:14px}
+.sm-row .sm-name{color:var(--ink)}
+.sm-row:nth-child(2) .sm-name{color:var(--c-it)}.sm-row:nth-child(3) .sm-name{color:var(--c-sys)}.sm-row:nth-child(4) .sm-name{color:var(--c-med)}
+.hero .sm-row.pass .sm-bar i{box-shadow:0 0 10px rgba(57,230,160,.6)}
+.hero .stats{border-color:var(--line)}
+.hero .stats dd.num{color:var(--ink)}
+.hero .status{color:var(--sub)}
+.hero .link{color:var(--trace2)}
+
+/* ---- セクション：カルテのインデックス ---- */
+section.today,section.menu,section.fields,section.howto{position:relative;box-shadow:0 1px 0 rgba(20,36,58,.04),0 12px 26px -20px rgba(20,36,58,.45)}
+section.fields{--sc:var(--spruce);padding-top:20px;border-top:5px solid var(--sc)}
+#sec-it{--sc:var(--c-it)}#sec-sys{--sc:var(--c-sys)}#sec-med{--sc:var(--c-med)}
+section.fields .sec-h h2{display:flex;align-items:center;gap:8px}
+section.fields .sec-h h2::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--sc);box-shadow:0 0 0 3px color-mix(in srgb,var(--sc) 20%,transparent)}
+section.today{background:linear-gradient(160deg,color-mix(in srgb,var(--spruce) 7%,var(--surface)),var(--surface) 55%)}
+.sec-h h2{letter-spacing:.03em}
+
+/* ---- ボタン ---- */
+.big{background:linear-gradient(180deg,color-mix(in srgb,var(--spruce) 85%,#fff),var(--spruce));box-shadow:0 10px 20px -12px color-mix(in srgb,var(--spruce) 90%,transparent)}
+.big.sec{background:var(--tint);box-shadow:none}
+@media (prefers-color-scheme:dark){.big{background:var(--spruce)}}
+
+/* ---- 下のナビ：選んだ画面に心拍の点 ---- */
+.tab{position:relative}
+.tab.on::after{content:"";position:absolute;top:2px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--spruce);box-shadow:0 0 8px var(--spruce)}
+
+@media (prefers-reduced-motion:reduce){.hero::before{animation:none}}
